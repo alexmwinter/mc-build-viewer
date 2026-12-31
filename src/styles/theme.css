@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-shell: #080a0d;
+  --bg-canvas: #0d1015;
+  --bg-surface: #13171d;
+  --bg-elevated: #1a1f27;
+  --bg-hover: #222833;
+  --bg-glass: rgba(19, 23, 29, 0.84);
+  --bg-glass-strong: rgba(15, 18, 23, 0.92);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #f1f0ee;
+  --text-secondary: #a8abb2;
+  --text-muted: #6c727e;
+
+  /* Haulix Signature Accents */
+  --accent-primary: #c86d51;
+  --accent-primary-hover: #d87c60;
+  --accent-primary-soft: rgba(200, 109, 81, 0.16);
+  --accent-slate: #718ab6;
+  --accent-slate-soft: rgba(113, 138, 182, 0.16);
+  --accent-emerald: #4ea57a;
+  --accent-emerald-soft: rgba(78, 165, 122, 0.16);
+  --accent-amber: #dca048;
+  --accent-amber-soft: rgba(220, 160, 72, 0.16);
+  --accent-rose: #d96262;
+  --accent-rose-soft: rgba(217, 98, 98, 0.16);
+
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.48);
+
+  --viewport-bg: #0c0f14;
+  --viewport-grid-main: #2a313d;
+  --viewport-grid-sub: #1a1f27;
+}
+
+[data-theme="light"] {
+  --bg-shell: #e6e3df;
+  --bg-canvas: #eeece8;
+  --bg-surface: #f7f6f4;
+  --bg-elevated: #ffffff;
+  --bg-hover: #eceae5;
+  --bg-glass: rgba(247, 246, 244, 0.88);
+  --bg-glass-strong: rgba(255, 255, 255, 0.95);
+
+  --border-subtle: rgba(17, 20, 26, 0.09);
+  --border-strong: rgba(17, 20, 26, 0.17);
+
+  --text-primary: #14171c;
+  --text-secondary: #535965;
+  --text-muted: #7f8592;
+
+  --accent-primary: #b95a3e;
+  --accent-primary-hover: #a24a30;
+  --accent-primary-soft: rgba(185, 90, 62, 0.12);
+  --accent-slate: #5672a0;
+  --accent-slate-soft: rgba(86, 114, 160, 0.13);
+  --accent-emerald: #2f855a;
+  --accent-emerald-soft: rgba(47, 133, 90, 0.13);
+  --accent-amber: #b7791f;
+  --accent-amber-soft: rgba(183, 121, 31, 0.14);
+  --accent-rose: #c53030;
+  --accent-rose-soft: rgba(197, 48, 48, 0.12);
+
+  --shadow-card: 0 4px 18px rgba(17, 20, 26, 0.06);
+  --shadow-float: 0 10px 28px rgba(17, 20, 26, 0.12);
+
+  --viewport-bg: #e7e4df;
+  --viewport-grid-main: #bfb9b0;
+  --viewport-grid-sub: #d6d1ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-shell);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.haulix-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.haulix-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.haulix-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-float);
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Range sliders */
+input[type="range"].haulix-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].haulix-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].haulix-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  margin-top: -5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].haulix-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
